@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مائدتي</title>
+<meta name="theme-color" content="#020b2e">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+    --royal:#0d1a6e;--royal-deep:#020b2e;
+    --gold:#c8860a;--gold-bright:#ffd700;--gold-24:#ffcc00;
+    --gold-shine:#ffe566;--gold-deep:#b8730a;
+    --gold-glow:rgba(255,215,0,0.55);
+    --text:#fff8e1;--text-dim:#d4b86a;
+    --card:rgba(2,9,40,0.88);--card-border:rgba(255,215,0,0.45);
+    --green:#27ae60;--red:#e8445a;--orange:#e67e22;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Tajawal',sans-serif;background:var(--royal-deep);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px;overflow-x:hidden;position:relative;}
+.bg-overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,11,46,0.85) 0%,rgba(13,26,110,0.60) 50%,rgba(2,11,46,0.90) 100%);z-index:0;}
+.bg-pattern{position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cdefs%3E%3Cstyle%3E.g%7Bfill:none;stroke:rgba(212,160,23,0.05);stroke-width:0.7%7D%3C/style%3E%3C/defs%3E%3Cpath class='g' d='M50 0L100 50L50 100L0 50Z'/%3E%3Ccircle class='g' cx='50' cy='50' r='25'/%3E%3C/svg%3E");background-size:100px;z-index:0;opacity:0.7;}
+.bg-ornament{position:fixed;pointer-events:none;z-index:1;opacity:0.15;}
+.bg-ornament.tl{top:-70px;left:-70px;width:260px;height:260px;animation:spin 45s linear infinite;}
+.bg-ornament.tr{top:-50px;right:-50px;width:220px;height:220px;animation:spin 60s linear infinite reverse;}
+.bg-ornament.bl{bottom:-70px;left:-70px;width:260px;height:260px;animation:spin 55s linear infinite;}
+.bg-ornament.br{bottom:-50px;right:-70px;width:300px;height:300px;animation:spin 38s linear infinite reverse;}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.gold-topline{position:fixed;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,transparent,var(--gold-deep) 10%,var(--gold-bright) 35%,var(--gold-shine) 50%,var(--gold-bright) 65%,var(--gold-deep) 90%,transparent);box-shadow:0 0 20px 6px var(--gold-glow);z-index:10;animation:shimmer 3s ease-in-out infinite;}
+.gold-bottomline{position:fixed;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);box-shadow:0 0 14px 4px var(--gold-glow);z-index:10;}
+@keyframes shimmer{0%,100%{box-shadow:0 0 20px 6px var(--gold-glow);}50%{box-shadow:0 0 40px 10px rgba(255,215,0,0.8);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.app{width:100%;max-width:500px;position:relative;z-index:2;animation:fadeUp .8s cubic-bezier(.16,1,.3,1) both;}
+
+.quran-banner{background:linear-gradient(135deg,rgba(2,9,40,0.95),rgba(6,18,80,0.92));border:1px solid rgba(255,215,0,0.5);border-radius:18px;padding:18px 20px 14px;margin-bottom:24px;text-align:center;box-shadow:0 0 30px rgba(255,215,0,0.12);backdrop-filter:blur(16px);position:relative;overflow:hidden;}
+.quran-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,215,0,0.06),transparent);pointer-events:none;}
+.bismillah{font-family:'Amiri',serif;font-size:22px;color:var(--gold-shine);text-shadow:0 0 18px rgba(255,215,0,0.8);display:block;margin-bottom:10px;}
+.quran-line-divider{width:120px;height:1px;margin:8px auto;background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);opacity:0.6;}
+.quran-verse{font-family:'Amiri',serif;font-size:16px;line-height:2;color:var(--gold-24);}
+.quran-ref{font-size:11px;color:var(--text-dim);margin-top:8px;opacity:0.75;}
+
+.header{text-align:center;margin-bottom:24px;}
+.crown-ring{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.2),transparent 70%);border:2.5px solid var(--gold-bright);box-shadow:0 0 25px 8px var(--gold-glow),inset 0 0 20px rgba(255,215,0,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;position:relative;animation:pulse-gold 3s ease-in-out infinite;}
+.crown-ring::before{content:'';position:absolute;inset:-10px;border-radius:50%;border:1.5px dashed rgba(255,215,0,0.4);animation:spin 18s linear infinite;}
+@keyframes pulse-gold{0%,100%{box-shadow:0 0 25px 8px var(--gold-glow);}50%{box-shadow:0 0 45px 16px rgba(255,215,0,0.9);}}
+.app-title{font-family:'Amiri',serif;font-size:46px;font-weight:700;background:linear-gradient(160deg,#7a4e08,var(--gold-bright),var(--gold-shine),#fffde0,var(--gold-bright),#7a4e08);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200%;animation:gold-flow 4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,215,0,0.8));letter-spacing:3px;}
+@keyframes gold-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.app-sub{font-size:11px;color:var(--text-dim);letter-spacing:0.25em;margin-top:4px;}
+.jabir-credit{font-size:10px;color:rgba(255,215,0,0.4);margin-top:4px;}
+.header-line{width:180px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);box-shadow:0 0 10px 2px var(--gold-glow);}
+.stars-row{display:flex;justify-content:center;gap:18px;margin-top:12px;}
+.star-item{font-size:14px;color:var(--gold-bright);}
+.star-item:nth-child(1){animation:spin 8s linear infinite}
+.star-item:nth-child(2){animation:spin 6s linear infinite reverse}
+.star-item:nth-child(3){animation:spin 10s linear infinite}
+
+.card{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 0 20px rgba(255,215,0,0.06),inset 0 1px 0 rgba(255,215,0,0.12);backdrop-filter:blur(16px);position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(255,215,0,0.04),transparent);pointer-events:none;}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(255,215,0,0.12);}
+.sec-head span:first-child{font-size:18px;}
+.sec-head span:last-child{font-size:12px;font-weight:700;color:var(--gold-shine);text-transform:uppercase;letter-spacing:1.5px;}
+
+input[type=number],input[type=text],select{width:100%;padding:10px 12px;margin:5px 0;border:1px solid rgba(255,215,0,0.3);background:rgba(13,26,110,0.5);color:var(--text);border-radius:6px;font-family:'Tajawal',sans-serif;font-size:13px;}
+input[type=number]::placeholder,input[type=text]::placeholder{color:rgba(255,215,0,0.4);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+label{font-size:11px;color:var(--text-dim);display:block;margin-top:8px;}
+
+.btn-gold{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold-deep),var(--gold-bright));color:var(--royal-deep);border:none;border-radius:8px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;margin-top:10px;}
+.btn-gold:hover{box-shadow:0 0 20px rgba(255,215,0,0.5);transform:translateY(-1px);}
+
+/* IMC */
+.imc-result{text-align:center;padding:14px;border-radius:10px;margin-top:10px;display:none;}
+.imc-val{font-size:44px;font-weight:800;line-height:1;}
+.imc-label{font-size:14px;margin-top:4px;}
+.imc-detail{font-size:11px;color:var(--text-dim);margin-top:6px;}
+
+/* CALORIES BESOIN */
+.cal-need{background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.2);border-radius:8px;padding:12px;margin-top:10px;display:none;}
+.cal-need-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,215,0,0.1);font-size:12px;}
+.cal-need-row:last-child{border-bottom:none;}
+.cal-need-label{color:var(--text-dim);}
+.cal-need-val{color:var(--gold-bright);font-weight:700;}
+
+/* PLATS */
+.plats-grid{display:flex;flex-direction:column;gap:4px;max-height:320px;overflow-y:auto;}
+.plat-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;border:1px solid rgba(255,215,0,0.1);cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent;}
+.plat-item:hover{background:rgba(255,215,0,0.06);border-color:rgba(255,215,0,0.25);}
+.plat-item.checked{background:rgba(39,174,96,0.12);border-color:rgba(39,174,96,0.3);}
+.plat-emoji{font-size:20px;flex-shrink:0;}
+.plat-info{flex:1;}
+.plat-name{font-size:13px;color:var(--text);}
+.plat-cal{font-size:11px;color:var(--gold-bright);}
+.plat-check{font-size:16px;color:var(--green);opacity:0;transition:opacity .2s;}
+.plat-item.checked .plat-check{opacity:1;}
+.plat-qty{width:50px;padding:4px 6px;background:rgba(13,26,110,0.6);border:1px solid rgba(255,215,0,0.25);color:var(--text);border-radius:4px;font-size:11px;text-align:center;}
+
+.total-box{background:linear-gradient(135deg,rgba(255,215,0,0.1),rgba(255,215,0,0.04));border:1px solid rgba(255,215,0,0.3);border-radius:10px;padding:14px;margin-top:12px;text-align:center;display:none;}
+.total-cal-big{font-size:52px;font-weight:800;color:var(--gold-bright);line-height:1;text-shadow:0 0 20px rgba(255,215,0,0.5);}
+.total-unit{font-size:13px;color:var(--text-dim);margin-bottom:10px;}
+.macros-row{display:flex;gap:6px;}
+.macro-box{flex:1;background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.15);border-radius:6px;padding:8px;text-align:center;}
+.macro-val{font-size:15px;font-weight:700;color:var(--gold-24);}
+.macro-lbl{font-size:9px;color:var(--text-dim);margin-top:2px;}
+
+/* PROJECTION */
+.proj-bar{margin-top:10px;display:none;}
+.proj-title{font-size:11px;color:var(--text-dim);margin-bottom:6px;}
+.proj-track{width:100%;height:12px;background:rgba(255,215,0,0.1);border-radius:6px;overflow:hidden;}
+.proj-fill{height:100%;border-radius:6px;transition:width .5s;}
+.proj-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--text-dim);margin-top:4px;}
+.proj-advice{font-size:12px;padding:8px;border-radius:6px;margin-top:8px;text-align:center;}
+
+.footer{text-align:center;font-size:10px;color:var(--text-dim);margin-top:20px;z-index:2;position:relative;}
+.footer-arabic{font-family:'Amiri',serif;font-size:16px;display:block;color:var(--gold-24);margin-bottom:3px;}
+</style>
+</head>
+<body>
+<div class="gold-topline"></div>
+<div class="bg-overlay"></div>
+<div class="bg-pattern"></div>
+<svg class="bg-ornament tl" viewBox="0 0 100 100"><polygon points="50,10 90,40 90,90 50,60 10,90 10,40" fill="currentColor"/></svg>
+<svg class="bg-ornament tr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+<svg class="bg-ornament bl" viewBox="0 0 100 100"><path d="M50,10 L90,90 L50,70 L10,90Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+<svg class="bg-ornament br" viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(45 50 50)"/></svg>
+
+<div class="app">
+
+    <div class="quran-banner">
+        <span class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+        <div class="quran-line-divider"></div>
+        <div class="quran-verse">كُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا</div>
+        <div class="quran-ref">سورة الأعراف — الآية ٣١</div>
+    </div>
+
+    <div class="header">
+        <div class="crown-ring">
+            <span style="font-size:38px;">🍽️</span>
+        </div>
+        <div class="app-title">مائدتي</div>
+        <div class="app-sub">السعرات · الوزن · الصحة</div>
+        <div class="jabir-credit">✦ LORD SIDHOM I — The Conceptor ✦</div>
+        <div class="header-line"></div>
+        <div class="stars-row">
+            <span class="star-item">✦</span>
+            <span class="star-item">⚖️</span>
+            <span class="star-item">✦</span>
+        </div>
+    </div>
+
+    <!-- IMC -->
+    <div class="card">
+        <div class="sec-head"><span>⚖️</span><span>الوزن والطول</span></div>
+        <div class="row2">
+            <div>
+                <label>الوزن (كغ)</label>
+                <input type="number" id="weight" placeholder="70" min="30" max="300">
+            </div>
+            <div>
+                <label>الطول (سم)</label>
+                <input type="number" id="height" placeholder="175" min="100" max="250">
+            </div>
+        </div>
+        <div class="row2">
+            <div>
+                <label>العمر</label>
+                <input type="number" id="age" placeholder="30" min="10" max="100">
+            </div>
+            <div>
+                <label>الجنس</label>
+                <select id="gender">
+                    <option value="m">ذكر</option>
+                    <option value="f">أنثى</option>
+                </select>
+            </div>
+        </div>
+        <label>مستوى النشاط</label>
+        <select id="activity">
+            <option value="1.2">خامل (لا رياضة)</option>
+            <option value="1.375">خفيف (1-3 أيام/أسبوع)</option>
+            <option value="1.55" selected>متوسط (3-5 أيام/أسبوع)</option>
+            <option value="1.725">نشيط (6-7 أيام/أسبوع)</option>
+            <option value="1.9">رياضي محترف</option>
+        </select>
+        <label>هدفي</label>
+        <select id="goal">
+            <option value="lose">فقدان الوزن</option>
+            <option value="maintain" selected>الحفاظ على الوزن</option>
+            <option value="gain">زيادة الوزن</option>
+        </select>
+        <button class="btn-gold" onclick="calcIMC()">📊 احسب IMC والسعرات المطلوبة</button>
+
+        <div class="imc-result" id="imc-result">
+            <div class="imc-val" id="imc-val"></div>
+            <div class="imc-label" id="imc-label"></div>
+            <div class="imc-detail" id="imc-detail"></div>
+        </div>
+        <div class="cal-need" id="cal-need">
+            <div class="cal-need-row"><span class="cal-need-label">سعرات الحفاظ:</span><span class="cal-need-val" id="cn-maintain"></span></div>
+            <div class="cal-need-row"><span class="cal-need-label">هدفك اليومي:</span><span class="cal-need-val" id="cn-goal"></span></div>
+            <div class="cal-need-row"><span class="cal-need-label">البروتين المطلوب:</span><span class="cal-need-val" id="cn-protein"></span></div>
+        </div>
+    </div>
+
+    <!-- PLATS -->
+    <div class="card">
+        <div class="sec-head"><span>🍽️</span><span>اختر وجباتك</span></div>
+        <div class="plats-grid" id="plats-grid"></div>
+        <button class="btn-gold" onclick="calcMeals()">🧮 احسب مجموع السعرات</button>
+
+        <div class="total-box" id="total-box">
+            <div class="total-cal-big" id="total-cal">0</div>
+            <div class="total-unit">سعرة حرارية</div>
+            <div class="macros-row">
+                <div class="macro-box"><div class="macro-val" id="t-prot">0</div><div class="macro-lbl">بروتين غ</div></div>
+                <div class="macro-box"><div class="macro-val" id="t-carbs">0</div><div class="macro-lbl">كربوهيدرات غ</div></div>
+                <div class="macro-box"><div class="macro-val" id="t-fat">0</div><div class="macro-lbl">دهون غ</div></div>
+            </div>
+            <div class="proj-bar" id="proj-bar">
+                <div class="proj-title" id="proj-title"></div>
+                <div class="proj-track"><div class="proj-fill" id="proj-fill"></div></div>
+                <div class="proj-labels"><span id="proj-l1"></span><span id="proj-l2"></span></div>
+                <div class="proj-advice" id="proj-advice"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- PROJECTION MENSUELLE -->
+    <div class="card">
+        <div class="sec-head"><span>📅</span><span>التوقعات — شهر كامل</span></div>
+        <div id="proj-monthly" style="display:none;">
+            <div style="background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.2);border-radius:10px;padding:14px;margin-bottom:12px;">
+                <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;">إذا حافظت على هدفك اليومي خلال شهر :</div>
+                <div style="display:flex;gap:8px;margin-top:8px;">
+                    <div style="flex:1;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.15);border-radius:8px;padding:10px;text-align:center;">
+                        <div style="font-size:22px;font-weight:800;" id="proj-kg">—</div>
+                        <div style="font-size:10px;color:var(--text-dim);margin-top:2px;">كغ في شهر</div>
+                    </div>
+                    <div style="flex:1;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.15);border-radius:8px;padding:10px;text-align:center;">
+                        <div style="font-size:22px;font-weight:800;" id="proj-target">—</div>
+                        <div style="font-size:10px;color:var(--text-dim);margin-top:2px;">الوزن المتوقع (كغ)</div>
+                    </div>
+                </div>
+                <div style="font-size:12px;padding:8px;border-radius:6px;margin-top:10px;text-align:center;" id="proj-msg"></div>
+            </div>
+        </div>
+        <div id="proj-monthly-empty" style="text-align:center;color:var(--text-dim);font-size:12px;padding:16px 0;">
+            احسب IMC أولاً لرؤية التوقعات
+        </div>
+    </div>
+
+    <!-- PLAN HEBDOMADAIRE -->
+    <div class="card">
+        <div class="sec-head"><span>🗓️</span><span>خطة أسبوع مقترحة</span></div>
+        <div id="plan-empty" style="text-align:center;color:var(--text-dim);font-size:12px;padding:16px 0;">
+            احسب IMC أولاً لرؤية الخطة المناسبة
+        </div>
+        <div id="plan-weekly" style="display:none;"></div>
+    </div>
+
+    <!-- مقارنة المعادن OMS -->
+    <div class="card" id="minerals-box">
+        <div class="sec-head"><span>🔬</span><span>المعادن — مقارنة بتوصيات OMS</span></div>
+        <div style="font-size:10px;color:var(--text-dim);margin-bottom:10px;">القيم اليومية الموصى بها من منظمة الصحة العالمية</div>
+        <div id="minerals-table"></div>
+        <div style="margin-top:12px;font-size:10px;color:var(--text-dim);padding:8px;background:rgba(255,215,0,0.04);border-radius:6px;">
+            🟢 ≥100% كافٍ &nbsp;|&nbsp; 🟡 60-99% مقبول &nbsp;|&nbsp; 🔴 &lt;60% ناقص
+        </div>
+    </div>
+
+    <!-- تحميل PDF -->
+    <div class="card" id="pdf-box">
+        <div class="sec-head"><span>📄</span><span>تحميل التقرير</span></div>
+        <button class="btn-gold" onclick="downloadPDF()">🖨️ طباعة / حفظ كـ PDF</button>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:6px;text-align:center;">
+            سيفتح تقرير قابل للطباعة — اختر "حفظ كـ PDF" من خيارات الطباعة
+        </div>
+    </div>
+    <div class="footer">
+        <span class="footer-arabic">مائدتي</span>
+        <strong>LORD SIDHOM I — The Conceptor</strong>
+    </div>
+</div>
+<div class="gold-bottomline"></div>
+
+<script>
+// Base de données plats — 100g
+var PLATS=[
+    // كسكسي
+    {e:'🥣',n:'كسكسي بالخضار',cal:180,p:6,c:35,f:3},
+    {e:'🥩',n:'كسكسي باللحم',cal:220,p:14,c:32,f:5},
+    {e:'🐟',n:'كسكسي بالسمك',cal:200,p:16,c:30,f:4},
+    {e:'🐔',n:'كسكسي بالسمك',cal:210,p:15,c:31,f:4},
+    {e:'🫘',n:'كسكسي بالحمص',cal:190,p:8,c:34,f:3},
+    // مرق وطواجن
+    {e:'🫕',n:'مرق اللحم',cal:150,p:12,c:8,f:8},
+    {e:'🫕',n:'طاجين زيتون',cal:180,p:10,c:6,f:12},
+    {e:'🫕',n:'مرق السمك',cal:130,p:11,c:7,f:6},
+    {e:'🫕',n:'مرق السمك',cal:120,p:13,c:5,f:5},
+    {e:'🫕',n:'مرق الكفتة',cal:200,p:14,c:9,f:12},
+    // بريك
+    {e:'🥐',n:'بريك باللحم',cal:280,p:11,c:28,f:14},
+    {e:'🥚',n:'بريك بالبيض',cal:220,p:9,c:22,f:11},
+    {e:'🐟',n:'بريك بالتونة',cal:240,p:12,c:24,f:11},
+    {e:'🧀',n:'بريك بالجبن',cal:260,p:9,c:24,f:14},
+    {e:'🥔',n:'بريك بالبطاطا',cal:250,p:6,c:30,f:12},
+    // سلطات
+    {e:'🍅',n:'سلطة مشوية',cal:60,p:2,c:8,f:3},
+    {e:'🥗',n:'سلطة تونسية',cal:80,p:2,c:8,f:5},
+    {e:'🫑',n:'سلطة الفلفل',cal:55,p:2,c:7,f:3},
+    {e:'🧅',n:'سلطة الشلاضة',cal:45,p:1,c:9,f:1},
+    {e:'🥬',n:'سلطة المركازية',cal:50,p:2,c:6,f:2},
+    // لحوم
+    {e:'🥩',n:'لحم مشوي',cal:250,p:26,c:0,f:16},
+    {e:'🥩',n:'كفتة مشوية',cal:230,p:20,c:4,f:15},
+    {e:'🍗',n:'سمك مشوي',cal:165,p:31,c:0,f:4},
+    {e:'🍗',n:'لحم مشوي',cal:220,p:25,c:5,f:11},
+    {e:'🐑',n:'خروف مشوي',cal:270,p:24,c:0,f:19},
+    {e:'🥩',n:'مرقاز',cal:300,p:16,c:3,f:26},
+    {e:'🫀',n:'كبد مقلي',cal:190,p:20,c:4,f:10},
+    // أسماك
+    {e:'🐟',n:'سمك مشوي',cal:140,p:25,c:0,f:4},
+    {e:'🦑',n:'كاليمار مقلي',cal:220,p:17,c:14,f:10},
+    {e:'🦐',n:'جمبري مشوي',cal:100,p:20,c:1,f:2},
+    {e:'🐡',n:'تونة معلبة',cal:130,p:28,c:0,f:2},
+    {e:'🦞',n:'أخطبوط',cal:90,p:16,c:2,f:1},
+    // خبز وعجائن
+    {e:'🍞',n:'خبز تونسي',cal:260,p:8,c:52,f:2},
+    {e:'🥖',n:'باغيت',cal:270,p:9,c:54,f:2},
+    {e:'🫓',n:'طابونة',cal:250,p:8,c:50,f:2},
+    {e:'🍝',n:'معكرونة مطبوخة',cal:160,p:6,c:32,f:1},
+    {e:'🍚',n:'أرز مطبوخ',cal:130,p:3,c:28,f:0},
+    // بيض وألبان
+    {e:'🍳',n:'بيض مقلي',cal:190,p:13,c:1,f:15},
+    {e:'🥚',n:'بيض مسلوق',cal:155,p:13,c:1,f:11},
+    {e:'🧀',n:'جبن',cal:350,p:22,c:1,f:28},
+    {e:'🥛',n:'حليب',cal:65,p:3,c:5,f:4},
+    {e:'🫙',n:'لبن',cal:60,p:4,c:5,f:3},
+    // خضار
+    {e:'🥔',n:'بطاطا مسلوقة',cal:87,p:2,c:20,f:0},
+    {e:'🥔',n:'بطاطا مقلية',cal:320,p:4,c:42,f:16},
+    {e:'🫘',n:'لبلابي',cal:130,p:7,c:22,f:2},
+    {e:'🫘',n:'فاصوليا',cal:110,p:8,c:20,f:1},
+    {e:'🫘',n:'حمص',cal:170,p:9,c:28,f:3},
+    {e:'🧅',n:'بصل مقلي',cal:90,p:1,c:12,f:4},
+    {e:'🫑',n:'فلفل محشو',cal:120,p:6,c:10,f:6},
+    {e:'🍆',n:'قرع محشو',cal:100,p:5,c:9,f:5},
+    // أكلات شعبية
+    {e:'🍲',n:'شكشوكة',cal:120,p:7,c:10,f:6},
+    {e:'🥘',n:'قديد',cal:280,p:22,c:1,f:21},
+    {e:'🧆',n:'عصيدة',cal:150,p:4,c:30,f:3},
+    {e:'🥣',n:'بوزة',cal:160,p:3,c:33,f:2},
+    {e:'🍲',n:'هريسة',cal:50,p:2,c:6,f:2},
+    {e:'🥣',n:'شوربة الفريك',cal:140,p:8,c:22,f:3},
+    {e:'🥣',n:'شوربة الحلوم',cal:120,p:6,c:18,f:3},
+    {e:'🫕',n:'أحشاء',cal:180,p:16,c:2,f:12},
+    // حلويات
+    {e:'🍯',n:'بقلاوة',cal:420,p:5,c:55,f:22},
+    {e:'🍮',n:'مقروض',cal:350,p:4,c:58,f:13},
+    {e:'🍩',n:'زلابية',cal:400,p:3,c:65,f:15},
+    {e:'🍬',n:'سمسمية',cal:450,p:8,c:60,f:22},
+    {e:'🫙',n:'عسل',cal:300,p:0,c:82,f:0},
+    {e:'🍮',n:'أم علي',cal:320,p:8,c:42,f:14},
+    {e:'🧁',n:'قريبة',cal:380,p:7,c:50,f:18},
+    {e:'🍡',n:'تمر',cal:280,p:2,c:75,f:0},
+    // مشروبات
+    {e:'☕',n:'قهوة عربية',cal:2,p:0,c:0,f:0},
+    {e:'☕',n:'قهوة بالحليب',cal:50,p:2,c:5,f:2},
+    {e:'🍵',n:'أتاي بالنعناع',cal:20,p:0,c:5,f:0},
+    {e:'🧃',n:'عصير طبيعي',cal:90,p:1,c:21,f:0},
+    {e:'🥛',n:'لبن رايب',cal:55,p:4,c:5,f:2},
+    {e:'🍹',n:'عصير تفاح',cal:50,p:0,c:13,f:0},
+    // وجبات سريعة
+    {e:'🌮',n:'شواء في الخبز',cal:320,p:18,c:35,f:12},
+    {e:'🥙',n:'ساندويتش تون',cal:280,p:20,c:32,f:8},
+    {e:'🍕',n:'بيتزا',cal:266,p:11,c:33,f:10},
+    {e:'🍔',n:'برغر',cal:350,p:20,c:30,f:16},
+    // فواكه
+    {e:'🍊',n:'برتقال',cal:47,p:1,c:12,f:0},
+    {e:'🍎',n:'تفاح',cal:52,p:0,c:14,f:0},
+    {e:'🍌',n:'موز',cal:89,p:1,c:23,f:0},
+    {e:'🍇',n:'عنب',cal:69,p:1,c:18,f:0},
+    {e:'🍓',n:'فراولة',cal:33,p:1,c:8,f:0},
+    {e:'🍈',n:'بطيخ',cal:30,p:1,c:8,f:0},
+    {e:'🍑',n:'خوخ',cal:39,p:1,c:10,f:0},
+    {e:'🍐',n:'إجاص',cal:57,p:0,c:15,f:0},
+    // مكسرات
+    {e:'🥜',n:'فول سوداني',cal:560,p:26,c:16,f:49},
+    {e:'🌰',n:'لوز',cal:580,p:21,c:22,f:50},
+    {e:'🫘',n:'جوز',cal:650,p:15,c:14,f:65},
+    {e:'🌻',n:'بذور دوار الشمس',cal:580,p:21,c:20,f:51},
+    // زيوت وصلصات
+    {e:'🫒',n:'زيت زيتون',cal:880,p:0,c:0,f:100},
+    {e:'🧈',n:'سمن',cal:900,p:1,c:0,f:100},
+    {e:'🍅',n:'صلصة طماطم',cal:80,p:2,c:15,f:1},
+    {e:'🌶️',n:'هريسة حارة',cal:60,p:2,c:8,f:2},
+    // إضافات
+    {e:'🧂',n:'ملح',cal:0,p:0,c:0,f:0},
+    {e:'🌿',n:'كسبرة طازجة',cal:23,p:2,c:4,f:1},
+    {e:'🧄',n:'ثوم',cal:150,p:6,c:33,f:1},
+    {e:'🥣',n:'رفيسة',cal:170,p:6,c:32,f:3},
+    {e:'🍲',n:'كامونية',cal:160,p:12,c:8,f:9},
+    {e:'🥘',n:'موزة',cal:240,p:20,c:3,f:17},
+    {e:'🫙',n:'يوغورت',cal:90,p:5,c:12,f:3},
+    {e:'🌽',n:'ذرة مشوية',cal:96,p:3,c:21,f:1},
+];
+
+var selected={};
+var goalCal=2000;
+
+// Render plats
+function renderPlats(){
+    var grid=document.getElementById('plats-grid');
+    grid.innerHTML='';
+    PLATS.forEach(function(p,i){
+        var div=document.createElement('div');
+        div.className='plat-item'+(selected[i]?' checked':'');
+        div.innerHTML=
+            '<span class="plat-emoji">'+p.e+'</span>'+
+            '<div class="plat-info">'+
+                '<div class="plat-name">'+p.n+'</div>'+
+                '<div class="plat-cal">'+p.cal+' سعرة / 100غ</div>'+
+            '</div>'+
+            '<input class="plat-qty" type="number" value="'+(selected[i]||100)+'" min="10" max="2000" '+
+                'onclick="event.stopPropagation()" '+
+                'oninput="setQty('+i+',this.value)" '+
+                'style="display:'+(selected[i]?'block':'none')+'">'+
+            '<span class="plat-check">✓</span>';
+        div.onclick=function(e){
+            if(e.target.classList.contains('plat-qty'))return;
+            togglePlat(i,div);
+        };
+        grid.appendChild(div);
+    });
+}
+
+function togglePlat(i,div){
+    if(selected[i]){
+        delete selected[i];
+        div.classList.remove('checked');
+        div.querySelector('.plat-qty').style.display='none';
+    } else {
+        selected[i]=100;
+        div.classList.add('checked');
+        div.querySelector('.plat-qty').style.display='block';
+    }
+}
+
+function setQty(i,v){selected[i]=Math.max(10,parseFloat(v)||100);}
+
+function calcMeals(){
+    var totalCal=0,totalP=0,totalC=0,totalF=0;
+    Object.keys(selected).forEach(function(i){
+        var p=PLATS[i], qty=selected[i]/100;
+        totalCal+=p.cal*qty;
+        totalP+=p.p*qty;
+        totalC+=p.c*qty;
+        totalF+=p.f*qty;
+    });
+    totalCal=Math.round(totalCal);
+    totalP=Math.round(totalP);
+    totalC=Math.round(totalC);
+    totalF=Math.round(totalF);
+
+    document.getElementById('total-cal').textContent=totalCal;
+    document.getElementById('t-prot').textContent=totalP;
+    document.getElementById('t-carbs').textContent=totalC;
+    document.getElementById('t-fat').textContent=totalF;
+    document.getElementById('total-box').style.display='block';
+    calcMinerals();
+
+    // Projection
+    var projBar=document.getElementById('proj-bar');
+    projBar.style.display='block';
+    var pct=Math.min(150,Math.round(totalCal/goalCal*100));
+    var fill=document.getElementById('proj-fill');
+    fill.style.width=Math.min(100,pct)+'%';
+    fill.style.background=pct>110?'linear-gradient(90deg,#e8445a,#ff6b6b)':pct<80?'linear-gradient(90deg,#e67e22,#f39c12)':'linear-gradient(90deg,#27ae60,#4eff7e)';
+    document.getElementById('proj-title').textContent='التقدم نحو هدفك اليومي ('+goalCal+' سعرة)';
+    document.getElementById('proj-l1').textContent=totalCal+' سعرة';
+    document.getElementById('proj-l2').textContent=pct+'%';
+    var advice=document.getElementById('proj-advice');
+    if(pct>110){
+        advice.style.background='rgba(232,68,90,0.12)';advice.style.color='#ff6b6b';
+        advice.textContent='⚠️ تجاوزت الهدف اليومي — قلّل الكميات';
+    } else if(pct<80){
+        advice.style.background='rgba(230,126,34,0.12)';advice.style.color='#f39c12';
+        advice.textContent='💡 لديك مجال — يمكن إضافة وجبة خفيفة';
+    } else {
+        advice.style.background='rgba(39,174,96,0.12)';advice.style.color='#4eff7e';
+        advice.textContent='✅ ممتاز — أنت في النطاق الصحي';
+    }
+}
+
+function calcIMC(){
+    var w=parseFloat(document.getElementById('weight').value);
+    var h=parseFloat(document.getElementById('height').value)/100;
+    var age=parseFloat(document.getElementById('age').value);
+    var gender=document.getElementById('gender').value;
+    var activity=parseFloat(document.getElementById('activity').value);
+    var goal=document.getElementById('goal').value;
+
+    if(!w||!h||!age){alert('أدخل الوزن والطول والعمر');return;}
+
+    var imc=w/(h*h);
+    var imcR=document.getElementById('imc-result');
+    var imcV=document.getElementById('imc-val');
+    var imcL=document.getElementById('imc-label');
+    var imcD=document.getElementById('imc-detail');
+
+    imcR.style.display='block';
+    imcV.textContent=imc.toFixed(1);
+
+    if(imc<18.5){
+        imcR.style.background='rgba(230,126,34,0.12)';imcR.style.border='1px solid rgba(230,126,34,0.3)';
+        imcV.style.color='#f39c12';imcL.textContent='نقص في الوزن';imcL.style.color='#f39c12';
+        imcD.textContent='الوزن المثالي يتراوح بين '+Math.round(18.5*h*h)+' و '+Math.round(24.9*h*h)+' كغ';
+    } else if(imc<25){
+        imcR.style.background='rgba(39,174,96,0.12)';imcR.style.border='1px solid rgba(39,174,96,0.3)';
+        imcV.style.color='#4eff7e';imcL.textContent='وزن مثالي ✓';imcL.style.color='#4eff7e';
+        imcD.textContent='أنت في النطاق الصحي — حافظ على نمط حياتك';
+    } else if(imc<30){
+        imcR.style.background='rgba(230,126,34,0.12)';imcR.style.border='1px solid rgba(230,126,34,0.3)';
+        imcV.style.color='#f39c12';imcL.textContent='زيادة في الوزن';imcL.style.color='#f39c12';
+        imcD.textContent='يُنصح بفقدان '+Math.round(w-24.9*h*h)+' كغ للوصول للوزن المثالي';
+    } else {
+        imcR.style.background='rgba(232,68,90,0.12)';imcR.style.border='1px solid rgba(232,68,90,0.3)';
+        imcV.style.color='#ff6b6b';imcL.textContent='سمنة';imcL.style.color='#ff6b6b';
+        imcD.textContent='يُنصح باستشارة طبيب — الوزن المثالي: '+Math.round(18.5*h*h)+'-'+Math.round(24.9*h*h)+' كغ';
+    }
+
+    // BMR (Mifflin-St Jeor)
+    var bmr=gender==='m'?10*w+6.25*h*100-5*age+5:10*w+6.25*h*100-5*age-161;
+    var tdee=Math.round(bmr*activity);
+    var goalCals=goal==='lose'?tdee-500:goal==='gain'?tdee+300:tdee;
+    goalCal=goalCals;
+
+    document.getElementById('cal-need').style.display='block';
+    document.getElementById('cn-maintain').textContent=tdee+' سعرة/يوم';
+    document.getElementById('cn-goal').textContent=goalCals+' سعرة/يوم';
+    document.getElementById('cn-protein').textContent=Math.round(w*1.6)+' غرام/يوم';
+    updateProjections(w, goalCals, tdee, goal);
+}
+
+
+// Recommandations OMS journalières (adulte moyen)
+var OMS = {
+    calcium:   {label:'Calcium',   unit:'mg',  rec:1000},
+    fer:       {label:'Fer',       unit:'mg',  rec:14},
+    zinc:      {label:'Zinc',      unit:'mg',  rec:10},
+    magnesium: {label:'Magnésium', unit:'mg',  rec:400},
+    potassium: {label:'Potassium', unit:'mg',  rec:3500},
+    sodium:    {label:'Sodium',    unit:'mg',  rec:2000},
+    phosphore: {label:'Phosphore', unit:'mg',  rec:700},
+    vitC:      {label:'Vit. C',    unit:'mg',  rec:45},
+};
+
+// Minéraux par 100g pour chaque plat (même ordre que PLATS)
+var MINERALS = [
+    // كسكسي
+    {calcium:20,fer:1.5,zinc:0.8,magnesium:35,potassium:180,sodium:200,phosphore:90,vitC:2},
+    {calcium:25,fer:2.5,zinc:2.1,magnesium:40,potassium:250,sodium:280,phosphore:150,vitC:1},
+    {calcium:30,fer:1.8,zinc:1.2,magnesium:38,potassium:220,sodium:240,phosphore:120,vitC:2},
+    {calcium:22,fer:1.6,zinc:1.0,magnesium:36,potassium:200,sodium:220,phosphore:110,vitC:1},
+    {calcium:40,fer:2.0,zinc:1.1,magnesium:45,potassium:280,sodium:190,phosphore:130,vitC:2},
+    // مرق
+    {calcium:18,fer:2.2,zinc:1.8,magnesium:22,potassium:200,sodium:350,phosphore:120,vitC:3},
+    {calcium:25,fer:1.5,zinc:0.9,magnesium:20,potassium:180,sodium:400,phosphore:80,vitC:5},
+    {calcium:15,fer:1.2,zinc:0.8,magnesium:18,potassium:190,sodium:300,phosphore:100,vitC:2},
+    {calcium:20,fer:1.0,zinc:0.6,magnesium:25,potassium:210,sodium:280,phosphore:110,vitC:3},
+    {calcium:18,fer:2.0,zinc:1.5,magnesium:20,potassium:195,sodium:360,phosphore:115,vitC:2},
+    // بريك
+    {calcium:30,fer:1.8,zinc:1.2,magnesium:20,potassium:150,sodium:320,phosphore:100,vitC:1},
+    {calcium:28,fer:1.5,zinc:1.0,magnesium:18,potassium:130,sodium:280,phosphore:90,vitC:1},
+    {calcium:25,fer:1.2,zinc:0.9,magnesium:16,potassium:140,sodium:300,phosphore:95,vitC:1},
+    {calcium:80,fer:0.8,zinc:0.8,magnesium:12,potassium:60,sodium:350,phosphore:120,vitC:0},
+    {calcium:18,fer:1.0,zinc:0.6,magnesium:18,potassium:300,sodium:250,phosphore:70,vitC:8},
+    // سلطات
+    {calcium:15,fer:0.8,zinc:0.4,magnesium:20,potassium:280,sodium:30,phosphore:40,vitC:25},
+    {calcium:18,fer:0.9,zinc:0.5,magnesium:22,potassium:300,sodium:40,phosphore:45,vitC:20},
+    {calcium:10,fer:0.5,zinc:0.3,magnesium:15,potassium:200,sodium:20,phosphore:30,vitC:60},
+    {calcium:12,fer:0.4,zinc:0.3,magnesium:10,potassium:150,sodium:15,phosphore:25,vitC:8},
+    {calcium:20,fer:0.7,zinc:0.4,magnesium:18,potassium:250,sodium:25,phosphore:35,vitC:15},
+    // لحوم
+    {calcium:10,fer:2.8,zinc:4.5,magnesium:25,potassium:320,sodium:65,phosphore:200,vitC:0},
+    {calcium:12,fer:2.5,zinc:3.8,magnesium:22,potassium:280,sodium:70,phosphore:180,vitC:0},
+    {calcium:8,fer:1.2,zinc:1.8,magnesium:28,potassium:340,sodium:70,phosphore:220,vitC:0},
+    {calcium:10,fer:1.5,zinc:2.0,magnesium:25,potassium:310,sodium:80,phosphore:200,vitC:0},
+    {calcium:12,fer:2.0,zinc:3.5,magnesium:22,potassium:290,sodium:60,phosphore:185,vitC:0},
+    {calcium:15,fer:2.2,zinc:2.8,magnesium:20,potassium:250,sodium:650,phosphore:160,vitC:0},
+    {calcium:8,fer:5.5,zinc:3.2,magnesium:18,potassium:300,sodium:80,phosphore:280,vitC:1},
+    // أسماك
+    {calcium:20,fer:0.8,zinc:0.6,magnesium:30,potassium:380,sodium:75,phosphore:220,vitC:0},
+    {calcium:30,fer:1.5,zinc:1.2,magnesium:35,potassium:260,sodium:180,phosphore:180,vitC:0},
+    {calcium:52,fer:1.8,zinc:1.5,magnesium:38,potassium:280,sodium:150,phosphore:200,vitC:0},
+    {calcium:10,fer:1.3,zinc:0.7,magnesium:25,potassium:240,sodium:300,phosphore:190,vitC:0},
+    {calcium:30,fer:1.0,zinc:0.8,magnesium:28,potassium:230,sodium:220,phosphore:170,vitC:0},
+    // خبز وعجائن
+    {calcium:25,fer:2.5,zinc:0.8,magnesium:28,potassium:120,sodium:500,phosphore:90,vitC:0},
+    {calcium:20,fer:2.2,zinc:0.7,magnesium:25,potassium:100,sodium:480,phosphore:80,vitC:0},
+    {calcium:22,fer:2.0,zinc:0.7,magnesium:22,potassium:110,sodium:460,phosphore:85,vitC:0},
+    {calcium:12,fer:1.5,zinc:0.6,magnesium:25,potassium:45,sodium:2,phosphore:70,vitC:0},
+    {calcium:10,fer:0.4,zinc:0.6,magnesium:12,potassium:35,sodium:1,phosphore:43,vitC:0},
+    // بيض وألبان - remplacés par données fromage/lait uniquement
+    {calcium:54,fer:1.8,zinc:1.4,magnesium:12,potassium:138,sodium:142,phosphore:180,vitC:0},
+    {calcium:50,fer:1.5,zinc:1.2,magnesium:10,potassium:125,sodium:124,phosphore:170,vitC:0},
+    {calcium:720,fer:0.2,zinc:3.5,magnesium:25,potassium:98,sodium:620,phosphore:490,vitC:0},
+    {calcium:120,fer:0.1,zinc:0.4,magnesium:12,potassium:150,sodium:50,phosphore:95,vitC:1},
+    {calcium:110,fer:0.1,zinc:0.4,magnesium:12,potassium:155,sodium:45,phosphore:90,vitC:1},
+    // خضار
+    {calcium:12,fer:0.8,zinc:0.3,magnesium:23,potassium:425,sodium:6,phosphore:57,vitC:20},
+    {calcium:15,fer:1.2,zinc:0.4,magnesium:25,potassium:410,sodium:8,phosphore:60,vitC:15},
+    {calcium:80,fer:2.5,zinc:1.0,magnesium:48,potassium:370,sodium:5,phosphore:80,vitC:0},
+    {calcium:70,fer:2.2,zinc:0.9,magnesium:45,potassium:350,sodium:4,phosphore:75,vitC:0},
+    {calcium:50,fer:2.0,zinc:1.5,magnesium:48,potassium:291,sodium:7,phosphore:168,vitC:0},
+    {calcium:20,fer:0.5,zinc:0.2,magnesium:8,potassium:150,sodium:4,phosphore:35,vitC:5},
+    {calcium:15,fer:0.8,zinc:0.3,magnesium:18,potassium:200,sodium:20,phosphore:40,vitC:80},
+    {calcium:18,fer:1.0,zinc:0.4,magnesium:20,potassium:220,sodium:15,phosphore:45,vitC:60},
+    // أكلات شعبية
+    {calcium:25,fer:1.5,zinc:0.8,magnesium:22,potassium:220,sodium:280,phosphore:85,vitC:5},
+    {calcium:12,fer:2.5,zinc:2.0,magnesium:18,potassium:200,sodium:120,phosphore:150,vitC:0},
+    {calcium:15,fer:1.0,zinc:0.5,magnesium:30,potassium:100,sodium:50,phosphore:70,vitC:0},
+    {calcium:18,fer:1.2,zinc:0.6,magnesium:28,potassium:90,sodium:45,phosphore:65,vitC:0},
+    {calcium:10,fer:0.8,zinc:0.4,magnesium:15,potassium:180,sodium:500,phosphore:40,vitC:5},
+    {calcium:22,fer:2.0,zinc:1.2,magnesium:35,potassium:200,sodium:300,phosphore:100,vitC:2},
+    {calcium:20,fer:1.8,zinc:1.0,magnesium:30,potassium:180,sodium:280,phosphore:90,vitC:2},
+    {calcium:15,fer:2.8,zinc:1.8,magnesium:20,potassium:180,sodium:80,phosphore:160,vitC:1},
+    // حلويات
+    {calcium:40,fer:1.2,zinc:0.5,magnesium:30,potassium:80,sodium:50,phosphore:60,vitC:0},
+    {calcium:20,fer:1.5,zinc:0.4,magnesium:20,potassium:100,sodium:30,phosphore:50,vitC:0},
+    {calcium:15,fer:0.8,zinc:0.3,magnesium:10,potassium:60,sodium:20,phosphore:30,vitC:0},
+    {calcium:180,fer:2.5,zinc:1.8,magnesium:90,potassium:200,sodium:10,phosphore:180,vitC:0},
+    {calcium:5,fer:0.1,zinc:0.1,magnesium:1,potassium:52,sodium:5,phosphore:5,vitC:0},
+    {calcium:80,fer:0.8,zinc:0.5,magnesium:20,potassium:150,sodium:80,phosphore:100,vitC:0},
+    {calcium:30,fer:0.6,zinc:0.3,magnesium:15,potassium:80,sodium:60,phosphore:50,vitC:0},
+    {calcium:64,fer:0.9,zinc:0.4,magnesium:54,potassium:696,sodium:1,phosphore:62,vitC:0},
+    // مشروبات
+    {calcium:2,fer:0.1,zinc:0.1,magnesium:5,potassium:20,sodium:2,phosphore:5,vitC:0},
+    {calcium:20,fer:0.1,zinc:0.1,magnesium:8,potassium:90,sodium:30,phosphore:40,vitC:0},
+    {calcium:8,fer:0.2,zinc:0.1,magnesium:8,potassium:30,sodium:2,phosphore:5,vitC:2},
+    {calcium:10,fer:0.2,zinc:0.1,magnesium:8,potassium:150,sodium:5,phosphore:15,vitC:30},
+    {calcium:110,fer:0.1,zinc:0.4,magnesium:12,potassium:155,sodium:45,phosphore:90,vitC:1},
+    {calcium:5,fer:0.1,zinc:0.1,magnesium:5,potassium:80,sodium:3,phosphore:8,vitC:20},
+    // وجبات سريعة
+    {calcium:80,fer:2.0,zinc:1.5,magnesium:25,potassium:200,sodium:450,phosphore:120,vitC:5},
+    {calcium:40,fer:1.5,zinc:1.2,magnesium:20,potassium:180,sodium:380,phosphore:100,vitC:3},
+    {calcium:180,fer:1.8,zinc:1.2,magnesium:22,potassium:160,sodium:500,phosphore:150,vitC:2},
+    {calcium:80,fer:2.5,zinc:3.0,magnesium:25,potassium:250,sodium:480,phosphore:180,vitC:2},
+    // فواكه
+    {calcium:40,fer:0.1,zinc:0.1,magnesium:10,potassium:181,sodium:0,phosphore:14,vitC:53},
+    {calcium:6,fer:0.1,zinc:0.0,magnesium:5,potassium:107,sodium:1,phosphore:11,vitC:5},
+    {calcium:5,fer:0.3,zinc:0.2,magnesium:27,potassium:358,sodium:1,phosphore:22,vitC:9},
+    {calcium:10,fer:0.4,zinc:0.1,magnesium:7,potassium:191,sodium:2,phosphore:20,vitC:4},
+    {calcium:16,fer:0.4,zinc:0.1,magnesium:13,potassium:153,sodium:1,phosphore:24,vitC:59},
+    {calcium:7,fer:0.2,zinc:0.1,magnesium:10,potassium:112,sodium:1,phosphore:11,vitC:8},
+    {calcium:6,fer:0.3,zinc:0.2,magnesium:9,potassium:190,sodium:0,phosphore:20,vitC:6},
+    {calcium:9,fer:0.2,zinc:0.1,magnesium:8,potassium:116,sodium:1,phosphore:11,vitC:4},
+    // مكسرات
+    {calcium:54,fer:2.1,zinc:3.3,magnesium:168,potassium:705,sodium:18,phosphore:376,vitC:0},
+    {calcium:264,fer:3.7,zinc:3.1,magnesium:270,potassium:733,sodium:1,phosphore:484,vitC:0},
+    {calcium:98,fer:2.9,zinc:3.4,magnesium:158,potassium:441,sodium:2,phosphore:346,vitC:1},
+    {calcium:78,fer:5.2,zinc:5.0,magnesium:325,potassium:645,sodium:9,phosphore:660,vitC:1},
+    // زيوت وصلصات
+    {calcium:1,fer:0.1,zinc:0.0,magnesium:0,potassium:1,sodium:2,phosphore:0,vitC:0},
+    {calcium:2,fer:0.0,zinc:0.0,magnesium:0,potassium:2,sodium:2,phosphore:0,vitC:0},
+    {calcium:25,fer:0.9,zinc:0.3,magnesium:20,potassium:300,sodium:25,phosphore:40,vitC:20},
+    {calcium:10,fer:0.8,zinc:0.4,magnesium:15,potassium:180,sodium:500,phosphore:40,vitC:5},
+    // إضافات
+    {calcium:1,fer:0.0,zinc:0.0,magnesium:0,potassium:3,sodium:38758,phosphore:0,vitC:0},
+    {calcium:67,fer:1.8,zinc:0.5,magnesium:26,potassium:521,sodium:46,phosphore:48,vitC:27},
+    {calcium:181,fer:1.7,zinc:1.2,magnesium:25,potassium:401,sodium:17,phosphore:153,vitC:31},
+    // رفيسة + كامونية + موزة + يوغورت + ذرة
+    {calcium:25,fer:1.8,zinc:0.9,magnesium:30,potassium:200,sodium:250,phosphore:95,vitC:2},
+    {calcium:20,fer:2.5,zinc:2.0,magnesium:22,potassium:220,sodium:300,phosphore:130,vitC:1},
+    {calcium:15,fer:2.8,zinc:3.2,magnesium:20,potassium:250,sodium:70,phosphore:170,vitC:0},
+    {calcium:110,fer:0.1,zinc:0.5,magnesium:12,potassium:155,sodium:45,phosphore:90,vitC:1},
+    {calcium:2,fer:0.5,zinc:0.5,magnesium:37,potassium:270,sodium:2,phosphore:89,vitC:7},
+];
+
+renderPlats();
+// Afficher OMS vide au chargement
+(function(){
+    var el=document.getElementById('minerals-table');
+    if(!el)return;
+    Object.keys(OMS).forEach(function(k){
+        var row=document.createElement('div');
+        row.style.cssText='margin-bottom:10px;';
+        row.innerHTML=
+            '<div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;">'+
+            '<span style="color:var(--text-dim);">'+OMS[k].label+'</span>'+
+            '<span style="color:var(--text-dim);">0 / '+OMS[k].rec+' '+OMS[k].unit+'</span>'+
+            '</div>'+
+            '<div style="width:100%;height:8px;background:rgba(255,215,0,0.1);border-radius:4px;">'+
+            '<div style="width:0%;height:100%;background:rgba(255,107,107,0.6);border-radius:4px;"></div>'+
+            '</div>';
+        el.appendChild(row);
+    });
+})();
+
+// Plans de repas selon l'objectif
+
+var MEAL_PLANS = {
+    lose: {
+        label: 'فقدان الوزن',
+        weeks: [
+            // أسبوع 1
+            [
+                {d:'الإثنين',m:'يوغورت + فاكهة',l:'سلطة تونسية + سمك مشوي',s:'شوربة الفريك + خضار'},
+                {d:'الثلاثاء',m:'بيض مسلوق + خبز',l:'كسكسي بالخضار',s:'سمك مشوي + سلطة'},
+                {d:'الأربعاء',m:'لبن + فاكهة',l:'طاجين السمك',s:'شكشوكة + خبز'},
+                {d:'الخميس',m:'يوغورت + موز',l:'سلطة مشوية + تونة',s:'شوربة الحلوم'},
+                {d:'الجمعة',m:'بيض مقلي + خضار',l:'سمك مشوي + أرز',s:'سلطة تونسية + جبن'},
+                {d:'السبت',m:'فاكهة + لبن',l:'كسكسي بالسمك',s:'سمك مشوي + خضار'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'بيتزا أو ساندويتش تون',s:'ما تحب — استمتع بدون حساب'},
+            ],
+            // أسبوع 2
+            [
+                {d:'الإثنين',m:'لبن + تفاح',l:'مرق السمك + خبز',s:'سلطة مشوية + بيض'},
+                {d:'الثلاثاء',m:'يوغورت + فراولة',l:'سمك مشوي + خضار',s:'شوربة الفريك'},
+                {d:'الأربعاء',m:'بيض مسلوق + سلطة',l:'كسكسي بالسمك',s:'طاجين زيتون + خبز'},
+                {d:'الخميس',m:'فاكهة + حليب',l:'سمك مشوي + سلطة',s:'لبن + خبز'},
+                {d:'الجمعة',m:'لبن + موز',l:'مرق اللحم + خضار',s:'سمك مشوي + سلطة'},
+                {d:'السبت',m:'بيض + خضار',l:'كسكسي بالخضار',s:'يوغورت + فاكهة'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'مارلو أو عصير + بيتزا',s:'ما تحب — استمتع بدون حساب'},
+            ],
+            // أسبوع 3
+            [
+                {d:'الإثنين',m:'يوغورت + عنب',l:'سلطة تونسية + تونة',s:'شوربة الحلوم + خبز'},
+                {d:'الثلاثاء',m:'بيض + فاكهة',l:'كسكسي بالسمك',s:'سمك مشوي + خضار'},
+                {d:'الأربعاء',m:'لبن + تفاح',l:'طاجين السمك + خبز',s:'سلطة مشوية + بيض'},
+                {d:'الخميس',m:'يوغورت + موز',l:'سمك مشوي + أرز',s:'شوربة الفريك'},
+                {d:'الجمعة',m:'فاكهة + حليب',l:'مرق السمك + خبز',s:'يوغورت + سلطة'},
+                {d:'السبت',m:'بيض مسلوق + خضار',l:'كسكسي بالسمك',s:'لبن + فاكهة'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'ساندويتش تون + مشروب',s:'ما تحب — استمتع بدون حساب'},
+            ],
+            // أسبوع 4
+            [
+                {d:'الإثنين',m:'لبن + فراولة',l:'مرق السمك + خبز',s:'سلطة تونسية + جبن'},
+                {d:'الثلاثاء',m:'بيض + سلطة',l:'كسكسي بالخضار',s:'شوربة الحلوم'},
+                {d:'الأربعاء',m:'يوغورت + تفاح',l:'لحم مشوي + سلطة',s:'سمك مشوي + خضار'},
+                {d:'الخميس',m:'فاكهة + حليب',l:'طاجين زيتون + خبز',s:'بيض مسلوق + لبن'},
+                {d:'الجمعة',m:'لبن + موز',l:'كسكسي بالسمك',s:'سلطة مشوية + تونة'},
+                {d:'السبت',m:'بيض + خضار',l:'مرق السمك + خبز',s:'يوغورت + فاكهة'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'بيتزا + مشروب',s:'ما تحب — استمتع بدون حساب'},
+            ],
+        ]
+    },
+    maintain: {
+        label: 'الحفاظ على الوزن',
+        weeks: [
+            [
+                {d:'الإثنين',m:'خبز + جبن + قهوة',l:'كسكسي باللحم',s:'طاجين زيتون + خبز'},
+                {d:'الثلاثاء',m:'بيض مقلي + خبز',l:'لحم مشوي + أرز',s:'شوربة الفريك + لبن'},
+                {d:'الأربعاء',m:'يوغورت + فاكهة',l:'مرق اللحم + خبز',s:'سلطة مشوية + سمك'},
+                {d:'الخميس',m:'خبز + عسل + حليب',l:'كسكسي بالخضار',s:'بريك بالبيض + سلطة'},
+                {d:'الجمعة',m:'بيض مسلوق + خضار',l:'لحم مشوي + بطاطا',s:'شكشوكة + خبز'},
+                {d:'السبت',m:'طابونة + جبن + قهوة',l:'كسكسي بالسمك',s:'طاجين السمك'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'بيتزا + مشروب',s:'ما تحب — استمتع بدون حساب'},
+            ],
+            [
+                {d:'الإثنين',m:'يوغورت + فاكهة',l:'مرق السمك + خبز',s:'كسكسي بالخضار'},
+                {d:'الثلاثاء',m:'بيض + خبز + جبن',l:'سمك مشوي + أرز',s:'سلطة تونسية + لبن'},
+                {d:'الأربعاء',m:'طابونة + عسل + حليب',l:'كسكسي باللحم',s:'شوربة الفريك + خبز'},
+                {d:'الخميس',m:'بيض مقلي + خضار',l:'سمك مشوي + سلطة',s:'طاجين زيتون + خبز'},
+                {d:'الجمعة',m:'خبز + جبن + قهوة',l:'لحم مشوي + بطاطا',s:'يوغورت + فاكهة'},
+                {d:'السبت',m:'يوغورت + موز',l:'كسكسي بالسمك',s:'سمك مشوي + سلطة'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'ساندويتش تون + مشروب',s:'ما تحب — استمتع بدون حساب'},
+            ],
+            [
+                {d:'الإثنين',m:'خبز + عسل + حليب',l:'طاجين السمك + خبز',s:'سلطة مشوية + بيض'},
+                {d:'الثلاثاء',m:'بيض مسلوق + سلطة',l:'كسكسي بالسمك',s:'مرق اللحم + خبز'},
+                {d:'الأربعاء',m:'يوغورت + فراولة',l:'لحم مشوي + أرز',s:'شوربة الحلوم + لبن'},
+                {d:'الخميس',m:'طابونة + جبن + قهوة',l:'كسكسي باللحم',s:'سلطة تونسية + جبن'},
+                {d:'الجمعة',m:'بيض + خضار',l:'سمك مشوي + خضار',s:'طاجين زيتون + خبز'},
+                {d:'السبت',m:'خبز + عسل + حليب',l:'كسكسي بالخضار',s:'سمك مشوي + سلطة'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'بيتزا + مارلو',s:'ما تحب — استمتع بدون حساب'},
+            ],
+            [
+                {d:'الإثنين',m:'يوغورت + تفاح',l:'مرق السمك + خبز',s:'كسكسي بالسمك'},
+                {d:'الثلاثاء',m:'بيض مقلي + خبز',l:'لحم مشوي + سلطة',s:'شوربة الفريك + لبن'},
+                {d:'الأربعاء',m:'طابونة + جبن + قهوة',l:'كسكسي باللحم',s:'طاجين السمك + خبز'},
+                {d:'الخميس',m:'يوغورت + فاكهة',l:'سمك مشوي + أرز',s:'سلطة مشوية + بيض'},
+                {d:'الجمعة',m:'خبز + عسل + حليب',l:'سمك مشوي + خضار',s:'شكشوكة + خبز'},
+                {d:'السبت',m:'بيض مسلوق + سلطة',l:'كسكسي بالخضار',s:'يوغورت + فاكهة'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'ساندويتش تون + مشروب',s:'ما تحب — استمتع بدون حساب'},
+            ],
+        ]
+    },
+    gain: {
+        label: 'زيادة الوزن',
+        weeks: [
+            [
+                {d:'الإثنين',m:'خبز + سمن + عسل + حليب',l:'كسكسي باللحم + خبز',s:'لحم مشوي + أرز + سلطة'},
+                {d:'الثلاثاء',m:'بيض مقلي + خبز + جبن',l:'لحم مشوي + بطاطا + خبز',s:'مرق اللحم + معكرونة'},
+                {d:'الأربعاء',m:'طابونة + سمن + تمر + حليب',l:'كسكسي بالسمك + خبز',s:'كفتة مشوية + أرز'},
+                {d:'الخميس',m:'بيض + خبز + جبن + عصير',l:'لحم مشوي + بطاطا مقلية',s:'طاجين زيتون + خبز'},
+                {d:'الجمعة',m:'خبز + عسل + مكسرات + حليب',l:'كسكسي باللحم + خبز',s:'لحم مشوي + أرز + سلطة'},
+                {d:'السبت',m:'طابونة + سمن + بيض + حليب',l:'مرق اللحم + معكرونة',s:'كفتة + بطاطا + خبز'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'بيتزا كبيرة + مشروب',s:'ما تحب — استمتع بدون حساب'},
+            ],
+            [
+                {d:'الإثنين',m:'خبز + سمن + تمر + حليب',l:'كسكسي بالسمك + خبز',s:'لحم مشوي + بطاطا'},
+                {d:'الثلاثاء',m:'بيض + خبز + جبن + عصير',l:'مرق اللحم + معكرونة',s:'لحم مشوي + أرز'},
+                {d:'الأربعاء',m:'طابونة + عسل + مكسرات + حليب',l:'كسكسي باللحم + خبز',s:'كفتة مشوية + خضار'},
+                {d:'الخميس',m:'بيض مقلي + خبز + جبن',l:'لحم مشوي + بطاطا مقلية',s:'طاجين زيتون + خبز'},
+                {d:'الجمعة',m:'خبز + سمن + تمر + حليب',l:'كسكسي بالسمك + خبز',s:'لحم مشوي + أرز + سلطة'},
+                {d:'السبت',m:'طابونة + بيض + جبن + حليب',l:'مرق اللحم + أرز',s:'كفتة + بطاطا + خبز'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'ساندويتش تون + مشروب',s:'ما تحب — استمتع بدون حساب'},
+            ],
+            [
+                {d:'الإثنين',m:'خبز + سمن + عسل + حليب',l:'كسكسي باللحم + خبز',s:'كفتة مشوية + أرز'},
+                {d:'الثلاثاء',m:'بيض + خبز + جبن + عصير',l:'لحم مشوي + بطاطا',s:'مرق اللحم + خبز'},
+                {d:'الأربعاء',m:'طابونة + سمن + مكسرات + حليب',l:'لحم مشوي + أرز + خبز',s:'طاجين زيتون + بطاطا'},
+                {d:'الخميس',m:'بيض مقلي + خبز + جبن',l:'كسكسي بالسمك + خبز',s:'كفتة + بطاطا مقلية'},
+                {d:'الجمعة',m:'خبز + عسل + تمر + حليب',l:'مرق اللحم + معكرونة',s:'لحم مشوي + أرز'},
+                {d:'السبت',m:'طابونة + سمن + بيض + حليب',l:'كسكسي باللحم + خبز',s:'لحم مشوي + سلطة'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'بيتزا + مارلو',s:'ما تحب — استمتع بدون حساب'},
+            ],
+            [
+                {d:'الإثنين',m:'خبز + سمن + تمر + حليب',l:'لحم مشوي + بطاطا + خبز',s:'كسكسي بالسمك'},
+                {d:'الثلاثاء',m:'بيض + خبز + جبن + عصير',l:'كسكسي باللحم + خبز',s:'كفتة مشوية + أرز'},
+                {d:'الأربعاء',m:'طابونة + عسل + مكسرات + حليب',l:'لحم مشوي + بطاطا',s:'مرق اللحم + خبز'},
+                {d:'الخميس',m:'بيض مقلي + خبز + جبن',l:'لحم مشوي + أرز',s:'طاجين زيتون + بطاطا'},
+                {d:'الجمعة',m:'خبز + سمن + تمر + حليب',l:'كسكسي بالسمك + خبز',s:'لحم مشوي + أرز + سلطة'},
+                {d:'السبت',m:'طابونة + سمن + بيض + حليب',l:'مرق اللحم + معكرونة',s:'كفتة + بطاطا + خبز'},
+                {d:'الأحد 🎉 تمخميخة',m:'ما تحب',l:'ساندويتش تون + مشروب',s:'ما تحب — استمتع بدون حساب'},
+            ],
+        ]
+    }
+};
+
+function updateProjections(weight, goalCals, tdee, goal) {
+    var diff = goalCals - tdee;
+    var kgPerMonth = Math.abs(diff * 30 / 7700).toFixed(1);
+    var direction = diff < 0 ? -1 : diff > 0 ? 1 : 0;
+    var targetWeight = (weight + direction * kgPerMonth).toFixed(1);
+
+    document.getElementById('proj-monthly').style.display = 'block';
+    document.getElementById('proj-monthly-empty').style.display = 'none';
+
+    var kgEl = document.getElementById('proj-kg');
+    var msg = document.getElementById('proj-msg');
+
+    if(goal === 'lose') {
+        kgEl.textContent = '-' + kgPerMonth + ' كغ';
+        kgEl.style.color = '#4eff7e';
+        msg.textContent = '✅ في شهر ستنقص ' + kgPerMonth + ' كغ إذا التزمت بالخطة';
+        msg.style.background = 'rgba(39,174,96,0.12)';
+        msg.style.color = '#4eff7e';
+    } else if(goal === 'gain') {
+        kgEl.textContent = '+' + kgPerMonth + ' كغ';
+        kgEl.style.color = '#ffd700';
+        msg.textContent = '💪 في شهر ستزيد ' + kgPerMonth + ' كغ إذا التزمت بالخطة';
+        msg.style.background = 'rgba(255,215,0,0.12)';
+        msg.style.color = '#ffd700';
+    } else {
+        kgEl.textContent = '0 كغ';
+        kgEl.style.color = '#4eff7e';
+        msg.textContent = '⚖️ ستحافظ على وزنك الحالي';
+        msg.style.background = 'rgba(39,174,96,0.12)';
+        msg.style.color = '#4eff7e';
+    }
+
+    document.getElementById('proj-target').textContent = targetWeight;
+    document.getElementById('proj-target').style.color = '#ffd700';
+
+    // Plan hebdomadaire
+    renderWeeklyPlan(goal);
+}
+
+function renderWeeklyPlan(goal) {
+    var plan = MEAL_PLANS[goal] || MEAL_PLANS.maintain;
+    var el = document.getElementById('plan-weekly');
+    document.getElementById('plan-empty').style.display = 'none';
+    el.style.display = 'block';
+    el.innerHTML = '<div style="font-size:11px;color:var(--gold-24);margin-bottom:12px;text-align:center;">الهدف: '+plan.label+' — 4 أسابيع متنوعة</div>';
+
+    plan.weeks.forEach(function(week, wi) {
+        var weekDiv = document.createElement('div');
+        weekDiv.style.cssText = 'margin-bottom:16px;';
+        weekDiv.innerHTML = '<div style="font-size:12px;font-weight:700;color:var(--gold-shine);margin-bottom:8px;padding:6px;background:rgba(255,215,0,0.08);border-radius:6px;text-align:center;">الأسبوع '+(wi+1)+'</div>';
+
+        week.forEach(function(day) {
+            var isOff = day.d.includes('تمخميخة');
+            var div = document.createElement('div');
+            div.style.cssText = 'background:'+(isOff?'rgba(255,107,107,0.08)':'rgba(255,215,0,0.04)')+';border:1px solid '+(isOff?'rgba(255,107,107,0.3)':'rgba(255,215,0,0.15)')+';border-radius:8px;padding:10px;margin-bottom:6px;';
+            div.innerHTML =
+                '<div style="font-size:12px;font-weight:700;color:'+(isOff?'#ff8c8c':'var(--gold-shine)')+';margin-bottom:6px;">'+day.d+'</div>'+
+                '<div style="display:flex;flex-direction:column;gap:3px;">'+
+                '<div style="font-size:11px;"><span style="color:var(--text-dim);">🌅 صباح: </span><span style="color:var(--text);">'+day.m+'</span></div>'+
+                '<div style="font-size:11px;"><span style="color:var(--text-dim);">☀️ غداء: </span><span style="color:var(--text);">'+day.l+'</span></div>'+
+                '<div style="font-size:11px;"><span style="color:var(--text-dim);">🌙 عشاء: </span><span style="color:var(--text);">'+day.s+'</span></div>'+
+                '</div>';
+            weekDiv.appendChild(div);
+        });
+        el.appendChild(weekDiv);
+    });
+
+    // Bouton mise à jour mensuelle
+    var updateDiv = document.createElement('div');
+    updateDiv.style.cssText = 'margin-top:16px;background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.2);border-radius:10px;padding:14px;text-align:center;';
+    updateDiv.innerHTML =
+        '<div style="font-size:12px;color:var(--text-dim);margin-bottom:8px;">في نهاية الشهر — أدخل وزنك الجديد</div>'+
+        '<input type="number" id="new-weight" placeholder="وزنك الجديد (كغ)" style="width:100%;padding:8px;border:1px solid rgba(255,215,0,0.3);background:rgba(13,26,110,0.5);color:var(--text);border-radius:6px;font-family:Tajawal,sans-serif;font-size:13px;margin-bottom:8px;">'+
+        '<button onclick="updateMonthlyPlan()" style="width:100%;padding:10px;background:linear-gradient(135deg,#b8730a,#ffd700);color:#020b2e;border:none;border-radius:6px;font-family:Tajawal,sans-serif;font-size:13px;font-weight:700;cursor:pointer;">🔄 تحديث الخطة للشهر القادم</button>'+
+        '<div id="update-msg" style="font-size:11px;margin-top:8px;display:none;"></div>';
+    el.appendChild(updateDiv);
+}
+
+function updateMonthlyPlan() {
+    var newW = parseFloat(document.getElementById('new-weight').value);
+    var h = parseFloat(document.getElementById('height').value)/100;
+    var goal = document.getElementById('goal').value;
+    var msg = document.getElementById('update-msg');
+    if(!newW||!h){msg.textContent='أدخل الوزن الجديد';msg.style.display='block';return;}
+    document.getElementById('weight').value = newW;
+    calcIMC();
+    msg.style.cssText='display:block;color:#4eff7e;background:rgba(39,174,96,0.12);padding:6px;border-radius:6px;';
+    msg.textContent='✅ تم تحديث الخطة بناء على وزنك الجديد ('+newW+' كغ)';
+}
+
+function downloadPDF(){
+    var w=document.getElementById('weight').value||'—';
+    var h=document.getElementById('height').value||'—';
+    var age=document.getElementById('age').value||'—';
+    var goal=document.getElementById('goal').value;
+    var goalLabel={'lose':'فقدان الوزن','maintain':'الحفاظ على الوزن','gain':'زيادة الوزن'}[goal]||'';
+    var imc=document.getElementById('imc-val').textContent||'—';
+    var imcLabel=document.getElementById('imc-label').textContent||'';
+    var totalCal=document.getElementById('total-cal').textContent||'0';
+    var tProt=document.getElementById('t-prot').textContent||'0';
+    var tCarbs=document.getElementById('t-carbs').textContent||'0';
+    var tFat=document.getElementById('t-fat').textContent||'0';
+    var projKg=document.getElementById('proj-kg').textContent||'—';
+
+    // Récupérer le plan semaines
+    var plan=MEAL_PLANS[goal]||MEAL_PLANS.maintain;
+
+    // Construire la page PDF
+    var win=window.open('','_blank');
+    var html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">';
+    html+='<title>مائدتي — خطة غذائية شهرية</title>';
+    html+='<style>';
+    html+='body{font-family:Tajawal,Arial,sans-serif;direction:rtl;margin:20px;color:#1a1a1a;font-size:13px;}';
+    html+='h1{color:#8a6000;text-align:center;font-size:22px;border-bottom:3px solid #c8860a;padding-bottom:10px;}';
+    html+='.header-box{background:#fff8e1;border:1px solid #c8860a;border-radius:8px;padding:14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;}';
+    html+='.stat{flex:1;min-width:120px;text-align:center;background:#fff;border-radius:6px;padding:8px;border:1px solid #e0c060;}';
+    html+='.stat-val{font-size:20px;font-weight:800;color:#c8860a;}';
+    html+='.stat-lbl{font-size:10px;color:#888;margin-top:2px;}';
+    html+='.week-title{background:#c8860a;color:#fff;padding:6px 12px;border-radius:6px;margin:16px 0 8px;font-weight:700;}';
+    html+='.day-row{display:grid;grid-template-columns:100px 1fr 1fr 1fr;border-bottom:1px solid #e0c060;padding:6px 0;gap:8px;}';
+    html+='.day-name{font-weight:700;color:#8a6000;}';
+    html+='.meal-label{font-size:10px;color:#888;display:block;}';
+    html+='.off-day{background:#fff3e0;border-radius:4px;padding:4px;}';
+    html+='.minerals-table{margin-top:16px;}';
+    html+='.min-row{display:flex;justify-content:space-between;padding:4px 8px;border-bottom:1px solid #f0e0a0;}';
+    html+='.green{color:#27ae60;font-weight:700;} .orange{color:#e67e22;font-weight:700;} .red{color:#e74c3c;font-weight:700;}';
+    html+='h2{color:#8a6000;font-size:16px;margin:16px 0 8px;border-bottom:1px solid #e0c060;padding-bottom:4px;}';
+    html+='@media print{body{margin:10px;}}';
+    html+='</style></head><body>';
+
+    html+='<h1>مائدتي — خطة غذائية شهرية</h1>';
+
+    // Stats personnelles
+    html+='<div class="header-box">';
+    html+='<div class="stat"><div class="stat-val">'+w+' كغ</div><div class="stat-lbl">الوزن</div></div>';
+    html+='<div class="stat"><div class="stat-val">'+h+' سم</div><div class="stat-lbl">الطول</div></div>';
+    html+='<div class="stat"><div class="stat-val">'+imc+'</div><div class="stat-lbl">IMC — '+imcLabel+'</div></div>';
+    html+='<div class="stat"><div class="stat-val">'+totalCal+'</div><div class="stat-lbl">سعرة/يوم</div></div>';
+    html+='<div class="stat"><div class="stat-val">'+projKg+'</div><div class="stat-lbl">توقع الشهر</div></div>';
+    html+='</div>';
+    html+='<div style="text-align:center;background:#fff8e1;border:1px solid #c8860a;border-radius:6px;padding:8px;margin-bottom:16px;">الهدف: <strong>'+goalLabel+'</strong> | بروتين: <strong>'+tProt+'غ</strong> | كربوهيدرات: <strong>'+tCarbs+'غ</strong> | دهون: <strong>'+tFat+'غ</strong></div>';
+
+    // Plan 4 semaines
+    html+='<h2>الخطة الغذائية — 4 أسابيع</h2>';
+    html+='<div class="day-row" style="font-weight:700;background:#fff8e1;"><div>اليوم</div><div>🌅 الصباح</div><div>☀️ الغداء</div><div>🌙 العشاء</div></div>';
+
+    plan.weeks.forEach(function(week,wi){
+        html+='<div class="week-title">الأسبوع '+(wi+1)+'</div>';
+        week.forEach(function(day){
+            var isOff=day.d.includes('تمخميخة');
+            html+='<div class="day-row'+(isOff?' off-day':'')+'">'+
+                '<div class="day-name">'+day.d+'</div>'+
+                '<div>'+day.m+'</div>'+
+                '<div>'+day.l+'</div>'+
+                '<div>'+day.s+'</div>'+
+                '</div>';
+        });
+    });
+
+    // Minéraux OMS
+    html+='<h2>المعادن — مقارنة بتوصيات منظمة الصحة العالمية (OMS)</h2>';
+    html+='<div class="minerals-table">';
+    html+='<div class="min-row" style="font-weight:700;background:#fff8e1;"><span>المعدن</span><span>المحصل</span><span>الموصى به</span><span>النسبة</span></div>';
+
+    var totals={calcium:0,fer:0,zinc:0,magnesium:0,potassium:0,sodium:0,phosphore:0,vitC:0};
+    Object.keys(selected).forEach(function(i){
+        var qty=selected[i]/100;
+        var m=MINERALS[parseInt(i)];
+        if(!m)return;
+        Object.keys(totals).forEach(function(k){totals[k]+=(m[k]||0)*qty;});
+    });
+
+    Object.keys(OMS).forEach(function(k){
+        var rec=OMS[k].rec;
+        var got=Math.round(totals[k]);
+        var pct=Math.min(150,Math.round(got/rec*100));
+        var cls=pct>=100?'green':pct>=60?'orange':'red';
+        html+='<div class="min-row"><span>'+OMS[k].label+'</span><span>'+got+' '+OMS[k].unit+'</span><span>'+rec+' '+OMS[k].unit+'</span><span class="'+cls+'">'+pct+'%</span></div>';
+    });
+    html+='</div>';
+    html+='<div style="margin-top:20px;text-align:center;font-size:10px;color:#888;">مائدتي — LORD SIDHOM I — The Conceptor</div>';
+    html+='</body></html>';
+
+    win.document.write(html);
+    win.document.close();
+    setTimeout(function(){win.print();},500);
+}
+
+</script>
+</body>
+</html>
