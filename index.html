@@ -444,9 +444,40 @@ function togglePlat(i,div){
         div.classList.add('checked');
         div.querySelector('.plat-qty').style.display='block';
     }
+    updateMinerals();
 }
 
-function setQty(i,v){selected[i]=Math.max(10,parseFloat(v)||100);}
+function setQty(i,v){selected[i]=Math.max(10,parseFloat(v)||100);updateMinerals();}
+
+function updateMinerals(){
+    var el=document.getElementById('minerals-table');
+    if(!el)return;
+    var totals={calcium:0,fer:0,zinc:0,magnesium:0,potassium:0,sodium:0,phosphore:0,vitC:0};
+    Object.keys(selected).forEach(function(i){
+        var qty=selected[i]/100;
+        var m=MINERALS[parseInt(i)];
+        if(!m)return;
+        Object.keys(totals).forEach(function(k){totals[k]+=(m[k]||0)*qty;});
+    });
+    el.innerHTML='';
+    Object.keys(OMS).forEach(function(k){
+        var rec=OMS[k].rec;
+        var got=Math.round(totals[k]);
+        var pct=Math.min(150,Math.round(got/rec*100));
+        var color=pct>=100?'rgba(39,174,96,0.7)':pct>=60?'rgba(255,165,0,0.7)':'rgba(255,107,107,0.6)';
+        var row=document.createElement('div');
+        row.style.cssText='margin-bottom:10px;';
+        row.innerHTML=
+            '<div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;">'+
+            '<span style="color:var(--text-dim);">'+OMS[k].label+'</span>'+
+            '<span style="color:var(--text-dim);">'+got+' / '+rec+' '+OMS[k].unit+' ('+pct+'%)</span>'+
+            '</div>'+
+            '<div style="width:100%;height:8px;background:rgba(255,215,0,0.1);border-radius:4px;">'+
+            '<div style="width:'+pct+'%;height:100%;background:'+color+';border-radius:4px;"></div>'+
+            '</div>';
+        el.appendChild(row);
+    });
+}
 
 function calcMeals(){
     var totalCal=0,totalP=0,totalC=0,totalF=0;
